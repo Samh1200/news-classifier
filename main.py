@@ -22,6 +22,18 @@ CATEGORIES = [
 def root():
     return {"status": "ok"}
 
+@app.get("/health")
+def health():
+    return {"status": "ok", "model": "facebook/bart-large-mnli"}
+
+@app.get("/categories")
+def categories():
+    return {"categories": CATEGORIES}
+
+
+
+
+
 @app.get("/classify")
 def classify(text: str):
     result = model(text, candidate_labels=CATEGORIES)
